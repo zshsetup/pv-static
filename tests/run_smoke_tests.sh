@@ -33,7 +33,7 @@ fail() {
 }
 
 version="$("$BIN" --version | sed -n 1p)"
-echo "$version" | grep -q '^pv ' || fail "pv --version: $version"
+grep -q '^pv ' <<<"$version" || fail "pv --version: $version"
 pass "$version"
 
 out="$(head -c 100000 /dev/zero | "$BIN" -q | wc -c | tr -d ' ')"
